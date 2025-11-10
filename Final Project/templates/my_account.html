@@ -1,0 +1,14 @@
+{% extends "index.html" %}
+{% block content %}
+<h1>My Account</h1>
+{% if session.username %}
+<p>Welcome, {{ session.username }}</p>
+<h2>Account Information</h2>
+<h2>My training record</h2>
+<h2>Fitness progress</h2>
+<h2>My post</h2>
+{% else %}
+<p>You are not logged in.</p>
+<p><a href="/login">Log in</a></p>
+{% endif %}
+{% endblock %}

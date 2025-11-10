@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+    <title>Wednesday Fitness</title>
+</head>
+<body>
+    <nav>
+        <a href="/" style="margin-right: 20px;">Home</a>
+        <a href="/knowledge_base" style="margin-right: 20px;">Knowledge Base</a>
+        <a href="/my_account" style="margin-right: 20px;">My Account</a>
+        {% if session.username %}
+        <a href="/logout" style="margin-right: 20px;">Logout</a>
+        {% else %}
+        <a href="/login" style="margin-right: 20px;">Login</a>
+        {% endif %}
+        <a href="/forum">Forum</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

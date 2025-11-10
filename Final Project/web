@@ -1,0 +1,41 @@
+from flask import Flask, render_template, request, redirect, url_for, session
+
+app = Flask(__name__)
+app.secret_key = 'wed'
+#Navigation bar
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route('/knowledge_base')
+def knowledge_base():
+    return render_template('knowledge_base.html')
+
+@app.route('/my_account')
+def my_account():
+    return render_template('my_account.html')
+
+@app.route('/fitness_forum')
+def fitness_forum():
+    return render_template('fitness_forum.html')
+
+# Add login/logout function
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        if username == '123' and password == '123':  
+            session['username'] = username
+            return redirect(url_for('my_account'))
+        else:
+            return 'Invalid credentials'
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('username', None)
+    return redirect(url_for('home'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
